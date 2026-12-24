@@ -6,4 +6,6 @@
 *.py diff=python
 *.md diff=markdown
 *.recipe linguist-generated=true
+src/Builder/verify/inputs.h linguist-generated=true
+src/Builder/verify/Verify.cmd whitespace=cr-at-eol
 third_party/** linguist-vendored=true

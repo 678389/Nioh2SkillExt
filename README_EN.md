@@ -10,7 +10,11 @@ For example, you can put Sword Kick in the extra high-stance slot while its orig
 
 ## Play
 
-Use the **Nioh2SkillExt-v1.1.0.zip** release asset. GitHub's automatic source archives are for development.
+Download [**Nioh2SkillExt-v1.1.0-r2.zip**](https://github.com/678389/Nioh2SkillExt/releases/download/v1.1.0-r2/Nioh2SkillExt-v1.1.0-r2.zip). Revision r2 updates the distribution only. Existing v1.1.0 installations need no update. GitHub's automatic source archives are for development.
+
+**Before running anything**, get [SHA256SUMS.txt](https://github.com/678389/Nioh2SkillExt/releases/download/v1.1.0-r2/SHA256SUMS.txt) directly from GitHub to check the ZIP and extracted builder. The builder is unsigned. If security software warns you, keep protection enabled and investigate.
+
+No compilation is needed to play. To audit the builder, read the [source and instructions](src/Builder/verify/README.md) in the player ZIP's `BuilderSource` folder. With the specified MSVC and Windows SDK installed, double-click `Verify.cmd` to rebuild, hash and compare both files byte for byte. This launches neither EXE. It checks only builder identity and cannot certify safety or verify the plugins and loader.
 
 1. Close the game. Back up your saves and the current mod files. Extract the whole ZIP into a new local folder outside the game.
 2. Run `Nioh2SkillExt-Builder.exe` and select your own `nioh2.exe`. The builder reads your game files and reconstructs 13 files offline.

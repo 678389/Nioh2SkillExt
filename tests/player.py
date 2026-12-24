@@ -5,7 +5,9 @@ a temporary folder beside the new package. Never run against an untrusted ZIP.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -14,12 +16,68 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from package import NAME, BUILDER, package_files
-from player_inputs import CONFIGS, HOOK, files, load, require, digest
+from player_inputs import CONFIGS, HOOK, PLUGINS, files, load, require, digest
+
+
+BUILDER_SOURCE = (
+    "archive.cpp", "archive.h", "archive.recipe", "builder.rc", "inputs.h",
+    "io.cpp", "io.h", "LICENSE", "main.cpp", "README.md", "Verify.cmd",
+)
 
 
 def tree(root):
     return {p.relative_to(root).as_posix(): digest(p.read_bytes())
             for p in root.rglob("*") if p.is_file()}
+
+
+def verify_builder_source(player, root):
+    # Only call this after comparing every ZIP member with the local build.
+    scratch = root / "Compiler temp \u6d4b\u8bd5 (x64) & !"
+    scratch.mkdir()
+    (scratch / "keep.txt").write_bytes(b"existing temp file")
+    env = dict(os.environ, TEMP=str(scratch), TMP=str(scratch))
+    cmd = Path(os.environ["SystemRoot"]) / "System32" / "cmd.exe"
+
+    def verify(copy, label, code, statuses):
+        before = tree(copy)
+        paths = set(copy.rglob("*"))
+        # Keep paths out of the command line interpreted by cmd.exe.
+        result = subprocess.run([cmd, "/d", "/v:off", "/c", r".\Verify.cmd", "--batch"],
+                                cwd=copy / "BuilderSource", env=env, stdin=subprocess.DEVNULL,
+                                capture_output=True, timeout=120)
+        reported = re.findall(rb"(?m)^(PASS|MISMATCH|ERROR|UNVERIFIED)\b", result.stdout)
+        require(result.returncode == code and len(reported) == 1 and reported[0] in statuses,
+                f"{label}: unexpected verifier result {result.returncode}: "
+                f"{result.stdout!r} {result.stderr!r}")
+        require(set(copy.rglob("*")) == paths and tree(copy) == before,
+                f"{label}: verifier changed the package")
+
+    verify(player, "original builder", 0, (b"PASS",))
+    first_run = tree(scratch)
+    require(first_run.get("keep.txt") == digest(b"existing temp file"), "verifier changed a temp file")
+
+    damaged = shutil.copytree(player, root / "Damaged EXE")
+    exe = damaged / BUILDER
+    data = exe.read_bytes()
+    exe.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+    verify(damaged, "damaged builder EXE", 1, (b"MISMATCH",))
+
+    changed = shutil.copytree(player, root / "Changed resource")
+    resource = changed / "BuilderSource" / "builder.rc"
+    data = resource.read_bytes()
+    description = b"Nioh2SkillExt Offline Builder"
+    require(data.count(description) == 1, "expected one builder resource description")
+    resource.write_bytes(data.replace(description, b"Nioh2SkillExt Offline BuildeX"))
+    verify(changed, "changed resource description", 1, (b"MISMATCH",))
+
+    missing = shutil.copytree(player, root / "Missing EXE")
+    (missing / BUILDER).unlink()
+    verify(missing, "missing builder EXE", 2, (b"ERROR", b"UNVERIFIED"))
+    incomplete = shutil.copytree(player, root / "Missing source")
+    (incomplete / "BuilderSource" / "inputs.h").unlink()
+    verify(incomplete, "missing inputs.h", 2, (b"UNVERIFIED",))
+    require(first_run.items() <= tree(scratch).items(), "verifier changed first-run temp files")
+    print("PASS offline BuilderSource rebuild, special paths and TEMP, changed EXE and resource, missing EXE and header")
 
 
 def test(bundle, game):
@@ -30,10 +88,21 @@ def test(bundle, game):
         load(row, game / name)
     require(not bundle.is_relative_to(game), "tests must run outside the game folder")
     expected = package_files(bundle.parent / "player")
-    require(len(expected) == 13 and bundle.name == NAME + ".zip", "wrong distribution")
+    members = {f"Files/{name}" for name in (*PLUGINS, *CONFIGS)}
+    members.remove("Files/" + HOOK)
+    members.update({"Files/" + HOOK + ".in", "OptionalLoader/version.dll", "README.txt", BUILDER})
+    members.update(f"BuilderSource/{name}" for name in BUILDER_SOURCE)
+    require(len(expected) == 24 and expected.keys() == members and bundle.name == NAME + ".zip",
+            "wrong distribution")
+    first = f"{digest(bundle.read_bytes())}  {bundle.name}\n"
+    second = f"{digest(expected[BUILDER])}  {NAME}/{BUILDER}\n"
+    require(bundle.with_suffix(".zip.sha256").read_bytes() == first.encode("ascii"),
+            "wrong ZIP checksum file")
+    require((bundle.parent / "SHA256SUMS.txt").read_bytes() == (first + second).encode("ascii"),
+            "wrong ZIP or EXE checksum")
     with TemporaryDirectory(prefix="offline 中文 ", dir=bundle.parent) as stage:
         root = Path(stage)
-        player = root / "extracted"
+        player = root / "Extracted (x64) & !"
         with zipfile.ZipFile(bundle) as z:
             # Derive destinations from checked names, never from arbitrary ZIP paths.
             require(z.namelist() == [f"{NAME}/{n}" for n in sorted(expected)], "unexpected members")
@@ -45,6 +114,7 @@ def test(bundle, game):
                 with path.open("xb") as f:
                     f.write(data)
 
+        verify_builder_source(player, root)
         exe = player / BUILDER
         ready = player / "ReadyToInstall"
         package = tree(player)

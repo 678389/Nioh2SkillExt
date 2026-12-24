@@ -1,9 +1,27 @@
-Nioh2SkillExt  v1.1.0  |  One more skill slot per stance
+Nioh2SkillExt  v1.1.0  |  Player package r2  |  One more skill slot per stance
 Windows x64  /  Steam 1.28.8.0  /  Single-player use recommended
 
 Assign a different Active Skill to L1 + Circle in each stance. For example,
 you can put Sword Kick in the extra high-stance slot while the original
 binding still follows its normal stance rules.
+
+OPTIONAL BUILDER CHECK
+
+Package r2 adds source and verification. The v1.1.0 builder, plugins, configs
+and loader are unchanged. No reinstall or compilation is needed to play.
+
+• Before running anything, get SHA256SUMS.txt directly from GitHub. Compare
+  the ZIP and the extracted EXE. See BuilderSource\README.md for commands.
+  https://github.com/678389/Nioh2SkillExt/releases/tag/v1.1.0-r2
+• The builder is unsigned. If security software warns you, stop and check
+  the files. Keep protection enabled.
+• To rebuild, review the source and BuilderSource\Verify.cmd first. With
+  MSVC 14.51.36231 x64 and Windows SDK 10.0.26100.0 installed, extract the
+  whole ZIP and double-click Verify.cmd. Neither builder runs during this
+  check. Keep BuilderSource outside the game.
+• PASS means identical EXEs matching the published hash. This checks only
+  the builder's identity and cannot guarantee safety. For any other result,
+  check the instructions, download and tools before continuing.
 
 BEFORE INSTALLATION
 

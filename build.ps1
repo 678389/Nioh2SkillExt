@@ -105,5 +105,5 @@ try {
 } finally {Pop-Location}
 Invoke-ReleaseStep $pythonExe @('-I','-B','-X','utf8',"$repo\tools\package.py",'--player',$packageDir,'--game',$game)
 if ($Test) {
-    Invoke-ReleaseStep $pythonExe @('-I','-B','-X','utf8',"$repo\tests\player.py",'--zip',"$out\Nioh2SkillExt-v1.1.0.zip",'--game',$game)
+    Invoke-ReleaseStep $pythonExe @('-I','-B','-X','utf8',"$repo\tests\player.py",'--zip',"$out\Nioh2SkillExt-v1.1.0-r2.zip",'--game',$game)
 }

@@ -1,5 +1,12 @@
 # 更新记录 · Changelog
 
+## v1.1.0-r2 · 玩家包修订 / Packaging update
+
+- 新增 `BuilderSource`，可阅读构建器源码，使用本机工具链[复编并校验](src/Builder/verify/README.md)。同时提供手工编译命令。更新双语说明与打包测试。
+- 首发构建器、插件、配置、可选加载器及 13 件安装文件均保持不变。已安装 v1.1.0 无需重装。r2 验收覆盖离线构建与分发流程，沿用 v1.1.0 的游戏内抽测。
+- The player ZIP adds `BuilderSource` with [one-click and manual rebuild instructions](src/Builder/verify/README.md) and updated bilingual guidance. The repository includes packaging tests.
+- The original builder, plugins, configs, optional loader and 13 installation files are unchanged. No reinstall is needed. This revision was checked offline and relies on the v1.1.0 gameplay sample below.
+
 ## v1.1.0
 
 相对 v1.0.2 的主要变化
@@ -22,6 +29,6 @@ Changes since v1.0.2
 
 ### 验证范围 · Verification
 
-删除旧模板前的版本在 Steam 1.28.8.0 做过单人抽测。早期加固版本还做过奈落狱往返。候选池的离线测试覆盖候选筛选、安装保护及菜单提示。未穷举所有武技、组合、语言、长期及联机路径。
+删除旧模板前后均在 Steam 1.28.8.0 做过单人抽测。清理后的版本运行约 6 分 28 秒，玩家反馈未见异常，正常退出。早期加固版本还做过奈落狱往返。候选池的离线测试覆盖候选筛选、安装保护及菜单提示。未穷举所有武技、组合、语言、长期及联机路径。
 
-Single-player checks on Steam 1.28.8.0 covered the build before removal of the legacy templates. Earlier pool changes were also tested in the Underworld. Offline tests exercise skill filtering, installation guards and menu hints. Coverage is limited across skills, configurations, languages, long sessions and multiplayer.
+Single-player checks on Steam 1.28.8.0 covered builds before and after removal of the legacy templates. The cleaned build ran for about six and a half minutes and exited normally with no issues reported. Earlier pool changes were also tested in the Underworld. Offline tests exercise skill filtering, installation guards and menu hints. Coverage is limited across skills, configurations, languages, long sessions and multiplayer.

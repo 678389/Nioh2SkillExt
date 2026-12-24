@@ -10,7 +10,11 @@
 
 ## 想直接玩
 
-使用发布附件 **Nioh2SkillExt-v1.1.0.zip**。GitHub 自动生成的 Source code 压缩包供开发使用。
+下载 [**Nioh2SkillExt-v1.1.0-r2.zip**](https://github.com/678389/Nioh2SkillExt/releases/download/v1.1.0-r2/Nioh2SkillExt-v1.1.0-r2.zip)。r2 只更新分发内容，已装 v1.1.0 无需重装。GitHub 自动生成的 Source code 压缩包供开发使用。
+
+**运行前可先核对**　从 GitHub 单独取得 [SHA256SUMS.txt](https://github.com/678389/Nioh2SkillExt/releases/download/v1.1.0-r2/SHA256SUMS.txt)，核对原 ZIP 和解压后的构建器。构建器未签名。遇到安全提示请暂停核实，保留防护。
+
+普通安装无需编译。想审计时，打开玩家包的 `BuilderSource`，阅读[源码和复编说明](src/Builder/verify/README.md)。装有指定 MSVC 和 Windows SDK 时，可双击 `Verify.cmd` 复编并比对 SHA-256 和全部字节。校验不启动构建器。结果仅说明构建器能否复现，不涵盖插件、加载器或软件安全性。
 
 1. 退出游戏，备份存档和已有版本。把整个包解压到游戏目录之外的本地空目录。
 2. 双击 `Nioh2SkillExt-Builder.exe`，选择自己的 `nioh2.exe`。构建器只读本机原件，离线生成 13 件文件。

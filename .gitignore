@@ -37,3 +37,5 @@ next.inc
 rules.inc
 quake.inc
 inputs.h
+# Reviewed release metadata only. Other generated headers stay local.
+!src/Builder/verify/inputs.h

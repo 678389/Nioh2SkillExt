@@ -1,10 +1,25 @@
-Nioh2SkillExt  v1.1.0
+Nioh2SkillExt  v1.1.0  /  玩家包 r2
 仁王 2 · 防御中按 ○，多一格自选武技
 Windows x64  /  Steam 1.28.8.0  /  建议单人使用
 English instructions follow the Chinese guide.
 
 把喜欢的武技独立装在上、中、下段的 L1 + ○ 槽里。原键仍按原版架式判定。
 例如太刀的踢击原本限中下段，现在也能装进上段的扩展槽。
+
+【可选 · 先核对构建器】
+
+r2 增加源码和复编校验。构建器、插件、配置和加载器沿用 v1.1.0。
+已安装 v1.1.0 无需重装，普通安装不需要编译工具。
+
+• 运行任何文件前，可从 GitHub 发布页单独获取 SHA256SUMS.txt，对照 ZIP
+  和解压后的 EXE。校验命令和手工编译方法见 BuilderSource\README.md。
+  https://github.com/678389/Nioh2SkillExt/releases/tag/v1.1.0-r2
+• 构建器未签名。若安全软件报警，请暂停并核实，不要关闭防护。
+• 想复编时，先阅读源码和 BuilderSource\Verify.cmd。已安装 MSVC
+  14.51.36231 x64 和 Windows SDK 10.0.26100.0 时，完整解压后双击
+  Verify.cmd 即可。校验不会启动构建器。不要把 BuilderSource 装进游戏。
+• PASS 表示两个 EXE 与发布摘要相符且逐字节一致。此项仅核对构建器，
+  不保证代码安全。其他结果请先查看核验说明，确认下载和工具版本。
 
 【安装前】
 
