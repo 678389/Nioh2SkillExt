@@ -1,0 +1,55 @@
+# Nioh2Menu_v2.txt —— 菜单加行配置
+# 改完必须重开游戏才生效。删掉本文件也能跑（用内置默认值）。
+
+# 键名：要给它加行的键（必须是游戏键名表里的名字）
+key DOWN_TRIANGLE
+
+# allowdup：1 = 允许与原生行重复同名键（默认 0）
+allowdup 0
+
+# label：新行的左列标签文本
+label ^00~L1~ + ^00~CIRCLE~（防御中互动）
+
+# id：要接管的菜单行 id（实机日志里读到的）
+id 0x2C1339
+id 0x32E138
+id 0x32E139
+
+# range：调用者返回地址区间闸 —— 只有落在区间内的调用才加行
+# 换游戏版本后区间可能变，日志会打印实际观察到的值
+range 0xEA0000 0xF30000
+
+# rvaentry：加行钩点（换地址不用重编，改这里即可）
+rvaentry 0x1021280
+
+# rvalabel：行 id -> 标签串 的钩点
+rvalabel 0x1152330
+
+# rvalabelfn：可选观察钩，0 = 关
+rvalabelfn 0
+
+# sniff：诊断用。1 = 进菜单后扫进程内存找菜单对象（仅排查时开，平时保持 0）
+sniff 0
+
+# takeover：1 = 允许接管返回值，但只接管我们插进去的那几行，原生行不受影响
+takeover 1
+
+# idmode：0 = 只认我们自己的行地址（推荐）；1 = 也按 id 白名单接管
+idmode 0
+
+# lbrowid：左列提示文本那一次调用的 edx 值
+#   别和右列技能槽（0x1F8931）搞反，搞反会出现左右列互换
+lbrowid 0x32E139
+
+# dumpnative：1 = 接管前先跑一遍原生块并把返回串打进日志（排查用，默认 0）
+dumpnative 0
+
+# dumprow：1 = 加行时把原生行与新行的字节打进日志（排查用，默认 0）
+dumprow 0
+
+# disable：1 = 只加载、不装任何钩子（紧急刹车）。去掉下面这行的分号即启用
+# disable 0
+
+# allowunknown：1 = 钩点字节不符也硬装（默认 0 = 安全拒绝，一个字节都不写）
+#   只在作者明确让你开、或你想抓诊断日志反馈时用 1
+allowunknown 0

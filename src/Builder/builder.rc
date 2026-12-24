@@ -1,0 +1,28 @@
+#include <windows.h>
+101 RCDATA "archive.recipe"
+
+1 VERSIONINFO
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Nioh2SkillExt Contributors"
+      VALUE "FileDescription", "Nioh2SkillExt Offline Builder"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "InternalName", "Nioh2SkillExt-Builder"
+      VALUE "LegalCopyright", "Copyright (c) 2026 Nioh2SkillExt Contributors"
+      VALUE "OriginalFilename", "Nioh2SkillExt-Builder.exe"
+      VALUE "ProductName", "Nioh2SkillExt"
+      VALUE "ProductVersion", "1.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

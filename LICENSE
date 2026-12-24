@@ -1,0 +1,101 @@
+Nioh2SkillExt 免费使用与再分发许可 1.0
+Nioh2SkillExt Free Use and Redistribution License 1.0
+LicenseRef-Nioh2SkillExt-Free-1.0
+
+Copyright (c) 2026 Nioh2SkillExt Contributors
+
+一、适用范围
+
+本许可适用于权利人有权按本许可授权的 Nioh2SkillExt 代码、构建工具、配置、
+规则、文档及相应二进制（以下合称“本作品”）。本许可不改变第三方组件的
+许可，不授予游戏、游戏素材、商标或其他第三方作品的权利。第三方声明见
+THIRD_PARTY_NOTICES.md 或随包 README 中的完整声明。本许可不限制法律本已
+允许的使用、独立实现或对思想、原理和方法的借鉴。
+
+二、允许的使用
+
+在遵守下列条件的前提下，权利人授予任何人全球性、非独占、免许可费的许可，
+可以使用、学习、复制、修改、翻译、二次开发、合并及免费公开和再分发本作品
+及其修改版，可以将其纳入免费整合包。无需公开自己增加的源代码。
+
+三、禁止收费提供和收费整合
+
+未经相应权利人另行明确许可，不得出售、转售、出租本作品或含有本作品实质
+部分的修改版，亦不得将其作为收费整合包、收费代整合服务或其他付费交付物的
+组成部分。不得以会员、付费群、付费抢先体验、付费链接、解压密码、强制捐赠、
+捆绑销售或其他变相收费方式，把付款作为取得、使用或解锁上述内容的条件。
+即使另有免费版本，也不得销售同一作品或将其纳入收费整合。
+
+完全自愿且不换取内容、权限或提前获取资格的赞助，以及有完整免费获取途径的
+第三方平台通用服务（如可选下载加速），不视作对本作品收费。本条不限制与
+提供本作品或收费整合无关的活动，例如展示玩法的视频。
+
+四、再分发
+
+再分发本作品或其实质部分时，须保留版权声明、本许可全文和适用的第三方声明。
+有修改的，应说明修改内容，并与原版区分。接收者直接按本许可取得本作品的
+相同权利。不得通过其他条款取消其免费使用和再分发本作品的权利，或解除上述
+收费限制。你可自行决定完全独立部分的许可，但含本作品的整合仍须遵守第三条。
+
+五、责任与终止
+
+本作品按现状提供。在适用法律允许的范围内，权利人不作任何明示或默示保证，
+包括对适销性、特定用途适用性或不侵权的保证，也不对因本作品产生的损失承担
+责任。违反条件者须停止未经许可的使用和分发。某一条款不可执行时，其他条款
+仍在法律允许的范围内有效。中英文有歧义时以中文为准。
+
+English translation
+
+1. Scope
+
+This license covers the Nioh2SkillExt code, build tools, configurations, rules,
+documentation and corresponding binaries that the rights holders may license on
+these terms (the Work). Third-party licenses remain unchanged. No rights in the
+game, game assets, trademarks or other third-party works are granted. See
+THIRD_PARTY_NOTICES.md or the complete notices in the bundled README. This
+license does not restrict uses already permitted by law, independent
+implementations or learning from ideas, principles and methods.
+
+2. Permission
+
+Subject to the conditions below, the rights holders grant everyone a worldwide,
+non-exclusive, royalty-free license to use, study, copy, modify, translate,
+further develop, merge, publish and redistribute the Work and modified versions
+free of charge, including in free mod packs. You need not publish the source
+code of your own additions.
+
+3. No sales, paid access or paid integration
+
+Without separate express permission from the relevant rights holders, you may
+not sell, resell or rent the Work or modified versions containing substantial
+portions of it. You may not include them in paid mod packs, paid integration
+services or other paid deliverables. Payment must never be a condition for
+obtaining, using or unlocking them, including through memberships, paid groups,
+paid early access, paid links, passwords, mandatory donations, tied sales or
+other indirect charges. Offering a free version elsewhere does not authorize
+sales or paid bundles.
+
+Voluntary tips that provide no content, access or early availability in return
+are allowed. General third-party platform services such as optional faster
+downloads are allowed where the complete content remains available for free.
+This section does not restrict unrelated activities such as gameplay videos.
+
+4. Redistribution
+
+Keep the copyright notice, this full license and all applicable third-party
+notices with any redistribution of the Work or substantial portions of it.
+Describe your changes and distinguish modified versions from the original.
+Recipients receive the same rights directly under this license. Additional
+terms must not remove their rights to use and redistribute the Work for free
+or lift the restrictions on charges. You may choose terms for independent
+parts, subject to section 3 for bundles containing the Work.
+
+5. Disclaimer and termination
+
+The Work is provided as is. To the extent permitted by applicable law, the
+rights holders disclaim all express and implied warranties, including
+merchantability, fitness for a particular purpose and non-infringement, and
+liability for losses arising from the Work. Anyone violating these conditions
+must stop unauthorized use and distribution. If a provision is unenforceable,
+the others remain effective to the extent allowed by law. The Chinese text
+governs if the two versions differ.

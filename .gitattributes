@@ -1,0 +1,9 @@
+# Preserve the tested inputs exactly, even on Windows with core.autocrlf=true.
+* -text
+*.c diff=cpp
+*.h diff=cpp
+*.cpp diff=cpp
+*.py diff=python
+*.md diff=markdown
+*.recipe linguist-generated=true
+third_party/** linguist-vendored=true

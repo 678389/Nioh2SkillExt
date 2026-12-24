@@ -1,0 +1,92 @@
+Nioh2SkillExt  v1.1.0  |  One more skill slot per stance
+Windows x64  /  Steam 1.28.8.0  /  Single-player use recommended
+
+Assign a different Active Skill to L1 + Circle in each stance. For example,
+you can put Sword Kick in the extra high-stance slot while the original
+binding still follows its normal stance rules.
+
+BEFORE INSTALLATION
+
+• Exit the game. Back up your entire save directory outside the game and
+  watch for Steam Cloud sync. Check Documents\KoeiTecmo\NIOH2\Savedata.
+• Upgrading? Back up the matching plugins, configs and mods\Nioh2SkillExt.
+  Move old mod-specific files outside the game folder before installing.
+  Keep shared loaders and other mods intact. Use one complete version.
+• Do not install alongside another mod that adds an L1 + Circle (LB + B)
+  skill slot or changes the same inputs, menus, skill lists, memory pools
+  or archive paths.
+• Use the supported build with its original files. Single-player use is
+  recommended. Multiplayer, long sessions and all input combinations have
+  not been comprehensively tested.
+
+INSTALLATION
+
+1. Extract the entire ZIP to a new, writable local folder outside the game.
+   Do not run from inside the ZIP. Leave the Files folder beside the builder.
+2. Run Nioh2SkillExt-Builder.exe and select nioh2.exe. In Steam, right-click
+   the game and select Manage → Browse local files. The builder works offline,
+   reads your game files and writes beside itself. No Python, compiler or
+   administrator privileges are needed.
+3. After it reports success, copy the CONTENTS of ReadyToInstall into the
+   folder containing nioh2.exe. Merge mods without removing other mods.
+   Never put these files in the game's original archive directory.
+4. You need one compatible ASI loader. If you have none, copy version.dll
+   from OptionalLoader into the same folder as nioh2.exe. Keep any existing
+   version.dll. If another loader is present, confirm it supports .asi files
+   in the game root before proceeding. Do not install two loaders.
+5. Start through Steam. Open Skill Customization and equip an Active Skill in
+   the L1 + Circle row for each stance you want to use. Empty slots do nothing.
+
+The game root should contain the following files.
+  Nioh2Hook23.asi                     Nioh2Menu_v2.asi
+  Nioh2PoolPatch_v6.asi               Nioh2Redirect.asi
+  Nioh2StancePatch_v2.asi             Nioh2PoolFix.asi
+  Nioh2LexRedirect.asi
+  Nioh2PoolPatch_v3b.ini              Nioh2StancePatch_v2.ini
+  Nioh2Menu_v2.txt
+  mods\Nioh2SkillExt\archive\
+      archive_00.lnk                  Game data. Do not open as a shortcut.
+      lfm_order_00.bin
+      load_inf_00.bin
+
+PLAY
+
+• Hold Guard and press Interact (L1 + Circle or LB + B). Check your bindings
+  if you remapped controls or use a keyboard. There is no minimum guard delay.
+• Tap for ordinary skills. Hold and release for charge or extended actions.
+  Follow-ups depend on the original move. Repeating the shortcut can restart
+  a move that expects its normal follow-up input.
+• Forced skill transitions and the Fists Unbroken mechanic are supported.
+  Learning, equipment, replacements and move-specific conditions still apply.
+• The default tables cover 223 skill IDs across 11 weapon types and 669
+  weapon/stance combinations. These are data checks, not exhaustive gameplay
+  tests. Original slots and the skill tree retain their native restrictions.
+• Start with the supplied configs and keep their names, including v3b and v2.
+  Global stance modification is disabled by design.
+
+TROUBLESHOOTING AND REMOVAL
+
+• A version check failed? Check the supported Steam version and the original
+  archive files. Extract the complete ZIP again. Do not mix versions or
+  replace original files with downloaded data.
+• Move an existing ReadyToInstall folder aside before rebuilding. Never use
+  an incomplete .building- folder or install the Files folder.
+• Missing row? Check the loader and Nioh2Menu_v2.log. If a skill cannot
+  activate, check all three generated files and Nioh2Hook23.log,
+  Nioh2PoolPatch.log and Nioh2SkillExt.log. The historical input-restore
+  offline label identifies a build and can appear during normal gameplay.
+• When reporting a problem, include game version, weapon, stance, steps and
+  relevant log excerpts. Remove account identifiers and local paths first.
+  Do not send game files, saves or local outputs.
+• Before uninstalling, clear extra slots on all affected weapons and stances
+  if possible, save and exit. Remove only the seven plugins, three configs
+  and mods\Nioh2SkillExt folder listed above. Remove version.dll only if you
+  added it for this mod and no others need it. Restore a previous version as
+  a complete set. File removal does not undo changes in your save.
+
+SHARING
+
+Share the original release package with its full notices. Keep ReadyToInstall,
+locally completed plugins and generated game data on your own machine. Free
+mods and forks are welcome under the terms below. Sales, paid access and
+paid integration are prohibited. This is an independent, unofficial project.
